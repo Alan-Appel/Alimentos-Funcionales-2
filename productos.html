@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Productos - Yogurt Alimentos Funcionales</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="productos.css" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</head>
+<body>
+
+  <div class="nav-overlay" id="nav-overlay"></div>
+
+  <header class="header">
+    <div class="header-container">
+      <div class="logo-container">
+        <a href="index.html">
+          <img src="logo - AlimentosFuncionales.png" alt="Yogurt Logo" class="logo" />
+        </a>
+      </div>
+
+      <nav class="nav" id="main-nav">
+        <a href="index.html#inicio">Inicio</a>
+        <a href="productos.html" class="active">Productos</a>
+        <a href="index.html#beneficios">Beneficios</a>
+        <a href="index.html#blog">Blog</a>
+        <a href="index.html#nosotros">Nosotros</a>
+        <a href="index.html#contacto">Contacto</a>
+        <div class="cta-container-mobile">
+          <a href="https://wa.me/595972113955" class="cta-button" target="_blank">Pedir Ahora</a>
+        </div>
+      </nav>
+      
+      <div class="header-actions">
+        <!-- Carrito en Header -->
+        <div class="carrito-header">
+          <button class="btn-carrito-header" onclick="toggleCarritoHeader()" title="Ver carrito">
+            🛒
+            <span class="carrito-contador-header" id="carrito-contador-header">0</span>
+          </button>
+          
+          <!-- Dropdown del Carrito -->
+          <div class="carrito-dropdown" id="carrito-dropdown">
+            <div class="carrito-dropdown-header">
+              <h4>🛒 Carrito de Compras</h4>
+              <button class="btn-cerrar" onclick="toggleCarritoHeader()">×</button>
+            </div>
+            <div class="carrito-dropdown-items" id="carrito-dropdown-items">
+              <!-- Los items se agregarán dinámicamente -->
+            </div>
+            <div class="carrito-dropdown-total">
+              <span>Total: <strong id="carrito-dropdown-total">0 Gs.</strong></span>
+              <button class="btn-finalizar-dropdown" onclick="finalizarCompraHeader()">
+                Finalizar Compra
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Botón CTA Principal -->
+        <div class="cta-container cta-desktop">
+          <a href="https://wa.me/595972113955" class="cta-button" target="_blank">Pedir Ahora</a>
+        </div>
+
+        <!-- Hamburger Menu Toggle -->
+        <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">
+          <span class="hamburger"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+<main class="productos-main">
+    <section class="carrusel-section">
+      <div class="container">
+        <h2 data-aos="fade-up">Yogures Funcionales</h2>
+        <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+          Nuestros yogures están elaborados con ingredientes 100% naturales y probióticos beneficiosos para tu salud
+        </p>
+
+        <!-- Carrusel 1 Litro -->
+        <div class="carrusel-container" data-aos="fade-up" data-aos-delay="200">
+          <h3 class="carrusel-titulo">Presentación 1 Litro - 55.000 Gs.</h3>
+          <div class="carrusel-wrapper">
+            <button class="carrusel-btn carrusel-prev" onclick="moverCarrusel('carrusel-1l', -1)">‹</button>
+            <div class="carrusel" id="carrusel-1l">
+              <div class="producto-carrusel">
+                <div class="producto-imagen">
+                  <!-- Imagen vacía hasta la sesión de fotos -->
+                  <div class="placeholder-imagen">
+                    <span class="placeholder-texto">Foto Próximamente</span>
+                  </div>
+                </div>
+                <div class="producto-info">
+                  <h4>Yogurt de Coco</h4>
+                  <div class="producto-detalles">
+                    <span class="gramaje">1 Litro</span>
+                    <span class="precio">55.000 Gs.</span>
+                  </div>
+                  <p class="descripcion">Rico en grasas saludables y probióticos naturales</p>
+                  <div class="producto-acciones">
+                    <button class="btn-carrito" onclick="agregarAlCarrito('Yogurt de Coco 1L', 55000)">
+                      🛒 Agregar al Carrito
+                    </button>
+                    <a href="https://wa.me/595972113955?text=Hola!%20Quiero%20más%20info%20sobre%20el%20Yogurt%20de%20Coco%201L" 
+                       class="btn-whatsapp" target="_blank">
+                      💬 Consultar
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="producto-carrusel">
+                <div class="producto-imagen">
+                  <div class="placeholder-imagen">
+                    <span class="placeholder-texto">Foto Próximamente</span>
+                  </div>
+                </div>
+                <div class="producto-info">
+                  <h4>Yogurt de Durazno</h4>
+                  <div class="producto-detalles">
+                    <span class="gramaje">1 Litro</span>
+                    <span class="precio">55.000 Gs.</span>
+                  </div>
+                  <p class="descripcion">Delicioso sabor natural con vitaminas y minerales</p>
+                  <div class="producto-acciones">
+                    <button class="btn-carrito" onclick="agregarAlCarrito('Yogurt de Durazno 1L', 55000)">
+                      🛒 Agregar al Carrito
+                    </button>
+                    <a href="https://wa.me/595972113955?text=Hola!%20Quiero%20más%20info%20sobre%20el%20Yogurt%20de%20Durazno%201L" 
+                       class="btn-whatsapp" target="_blank">
+                      💬 Consultar
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="producto-carrusel">
+                <div class="producto-imagen">
+                  <div class="placeholder-imagen">
+                    <span class="placeholder-texto">Foto Próximamente</span>
+                  </div>
+                </div>
+                <div class="producto-info">
+                  <h4>Yogurt de Mburucuya</h4>
+                  <div class="producto-detalles">
+                    <span class="gramaje">1 Litro</span>
+                    <span class="precio">55.000 Gs.</span>
+                  </div>
+                  <p class="descripcion">Exótico sabor con propiedades antioxidantes</p>
+                  <div class="producto-acciones">
+                    <button class="btn-carrito" onclick="agregarAlCarrito('Yogurt de Mburucuya 1L', 55000)">
+                      🛒 Agregar al Carrito
+                    </button>
+                    <a href="https://wa.me/595972113955?text=Hola!%20Quiero%20más%20info%20sobre%20el%20Yogurt%20de%20Mburucuya%201L" 
+                       class="btn-whatsapp" target="_blank">
+                      💬 Consultar
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="producto-carrusel">
+                <div class="producto-imagen">
+                  <div class="placeholder-imagen">
+                    <span class="placeholder-texto">Foto Próximamente</span>
+                  </div>
+                </div>
+                <div class="producto-info">
+                  <h4>Yogurt de Frutilla</h4>
+                  <div class="producto-detalles">
+                    <span class="gramaje">1 Litro</span>
+                    <span class="precio">55.000 Gs.</span>
+                  </div>
+                  <p class="descripcion">Clásico sabor con probióticos naturales</p>
+                  <div class="producto-acciones">
+                    <button class="btn-carrito" onclick="agregarAlCarrito('Yogurt de Frutilla 1L', 55000)">
+                      🛒 Agregar al Carrito
+                    </button>
+                    <a href="https://wa.me/595972113955?text=Hola!%20Quiero%20más%20info%20sobre%20el%20Yogurt%20de%20Frutilla%201L" 
+                       class="btn-whatsapp" target="_blank">
+                      💬 Consultar
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="producto-carrusel">
+                <div class="producto-imagen">
+                  <div class="placeholder-imagen">
+                    <span class="placeholder-texto">Foto Próximamente</span>
+                  </div>
+                </div>
+                <div class="producto-info">
+                  <h4>Yogurt de Frambuesa</h4>
+                  <div class="producto-detalles">
+                    <span class="gramaje">1 Litro</span>
+                    <span class="precio">55.000 Gs.</span>
+                  </div>
+                  <p class="descripcion">Rico en antioxidantes y fibra natural</p>
+                  <div class="producto-acciones">
+                    <button class="btn-carrito" onclick="agregarAlCarrito('Yogurt de Frambuesa 1L', 55000)">
+                      🛒 Agregar al Carrito
+                    </button>
+                    <a href="https://wa.me/595972113955?text=Hola!%20Quiero%20más%20info%20sobre%20el%20Yogurt%20de%20Frambuesa%201L" 
+                       class="btn-whatsapp" target="_blank">
+                      💬 Consultar
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="producto-carrusel">
+                <div class="producto-imagen">
+                  <div class="placeholder-imagen">
+                    <span class="placeholder-texto">Foto Próximamente</span>
+                  </div>
+                </div>
+                <div class="producto-info">
+                  <h4>Yogurt de Arándanos</h4>
+                  <div class="producto-detalles">
+                    <span class="gramaje">1 Litro</span>
+                    <span class="precio">55.000 Gs.</span>
+                  </div>
+                  <p class="descripcion">Superalimento con propiedades antiinflamatorias</p>
+                  <div class="producto-acciones">
+                    <button class="btn-carrito" onclick="agregarAlCarrito('Yogurt de Arándanos 1L', 55000)">
+                      🛒 Agregar al Carrito
+                    </button>
+                    <a href="https://wa.me/595972113955?text=Hola!%20Quiero%20más%20info%20sobre%20el%20Yogurt%20de%20Arándanos%201L" 
+                       class="btn-whatsapp" target="_blank">
+                      💬 Consultar
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="producto-carrusel">
+                <div class="producto-imagen">
+                  <div class="placeholder-imagen">
+                    <span class="placeholder-texto">Foto Próximamente</span>
+                  </div>
+                </div>
+                <div class="producto-info">
+                  <h4>Green Yogurt</h4>
+                  <div class="producto-detalles">
+                    <span class="gramaje">1 Litro</span>
+                    <span class="precio">55.000 Gs.</span>
+                  </div>
+                  <p class="descripcion">Con espirulina y clorofila para detox natural</p>
+                  <div class="producto-acciones">
+                    <button class="btn-carrito" onclick="agregarAlCarrito('Green Yogurt 1L', 55000)">
+                      🛒 Agregar al Carrito
+                    </button>
+                    <a href="https://wa.me/595972113955?text=Hola!%20Quiero%20más%20info%20sobre%20el%20Green%20Yogurt%201L" 
+                       class="btn-whatsapp" target="_blank">
+                      💬 Consultar
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="producto-carrusel">
+                <div class="producto-imagen">
+                  <div class="placeholder-imagen">
+                    <span class="placeholder-texto">Foto Próximamente</span>
+                  </div>
+                </div>
+                <div class="producto-info">
+                  <h4>Spirulina y Guaraná</h4>
+                  <div class="producto-detalles">
+                    <span class="gramaje">1 Litro</span>
+                    <span class="precio">55.000 Gs.</span>
+                  </div>
+                  <p class="descripcion">Energía natural y proteínas completas</p>
+                  <div class="producto-acciones">
+                    <button class="btn-carrito" onclick="agregarAlCarrito('Spirulina y Guaraná 1L', 55000)">
+                      🛒 Agregar al Carrito
+                    </button>
+                    <a href="https://wa.me/595972113955?text=Hola!%20Quiero%20más%20info%20sobre%20el%20Yogurt%20de%20Spirulina%20y%20Guaraná%201L" 
+                       class="btn-whatsapp" target="_blank">
+                      💬 Consultar
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="carrusel-btn carrusel-next" onclick="moverCarrusel('carrusel-1l', 1)">›</button>
+          </div>
+        </div>
+
+        <!-- Carrusel 500ml -->
+        <div class="carrusel-container" data-aos="fade-up" data-aos-delay="300">
+          <h3 class="carrusel-titulo">Presentación 500ml - 28.000 Gs.</h3>
+          <div class="carrusel-wrapper">
+            <button class="carrusel-btn carrusel-prev" onclick="moverCarrusel('carrusel-500ml', -1)">‹</button>
+            <div class="carrusel" id="carrusel-500ml">
+              <div class="producto-carrusel">
+                <div class="producto-imagen">
+                  <div class="placeholder-imagen">
+                    <span class="placeholder-texto">Foto Próximamente</span>
+                  </div>
+                </div>
+                <div class="producto-info">
+                  <h4>Yogurt de Coco</h4>
+                  <div class="producto-detalles">
+                    <span class="gramaje">500ml</span>
+                    <span class="precio">28.000 Gs.</span>
+                  </div>
+                  <p class="descripcion">Porción perfecta con grasas saludables</p>
+                  <div class="producto-acciones">
+                    <button class="btn-carrito" onclick="agregarAlCarrito('Yogurt de Coco 500ml', 28000)">
+                      🛒 Agregar al Carrito
+                    </button>
+                    <a href="https://wa.me/595972113955?text=Hola!%20Quiero%20más%20info%20sobre%20el%20Yogurt%20de%20Coco%20500ml" 
+                       class="btn-whatsapp" target="_blank">
+                      💬 Consultar
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="producto-carrusel">
+                <div class="producto-imagen">
+                  <div class="placeholder-imagen">
+                    <span class="placeholder-texto">Foto Próximamente</span>
+                  </div>
+                </div>
+                <div class="producto-info">
+                  <h4>Yogurt de Durazno</h4>
+                  <div class="producto-detalles">
+                    <span class="gramaje">500ml</span>
+                    <span class="precio">28.000 Gs.</span>
+                  </div>
+                  <p class="descripcion">Sabor natural en tamaño ideal</p>
+                  <div class="producto-acciones">
+                    <button class="btn-carrito" onclick="agregarAlCarrito('Yogurt de Durazno 500ml', 28000)">
+                      🛒 Agregar al Carrito
+                    </button>
+                    <a href="https://wa.me/595972113955?text=Hola!%20Quiero%20más%20info%20sobre%20el%20Yogurt%20de%20Durazno%20500ml" 
+                       class="btn-whatsapp" target="_blank">
+                      💬 Consultar
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="producto-carrusel">
+                <div class="producto-imagen">
+                  <div class="placeholder-imagen">
+                    <span class="placeholder-texto">Foto Próximamente</span>
+                  </div>
+                </div>
+                <div class="producto-info">
+                  <h4>Yogurt de Mburucuya</h4>
+                  <div class="producto-detalles">
+                    <span class="gramaje">500ml</span>
+                    <span class="precio">28.000 Gs.</span>
+                  </div>
+                  <p class="descripcion">Exótico sabor en porción individual</p>
+                  <div class="producto-acciones">
+                    <button class="btn-carrito" onclick="agregarAlCarrito('Yogurt de Mburucuya 500ml', 28000)">
+                      🛒 Agregar al Carrito
+                    </button>
+                    <a href="https://wa.me/595972113955?text=Hola!%20Quiero%20más%20info%20sobre%20el%20Yogurt%20de%20Mburucuya%20500ml" 
+                       class="btn-whatsapp" target="_blank">
+                      💬 Consultar
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="producto-carrusel">
+                <div class="producto-imagen">
+                  <div class="placeholder-imagen">
+                    <span class="placeholder-texto">Foto Próximamente</span>
+                  </div>
+                </div>
+                <div class="producto-info">
+                  <h4>Yogurt de Frutilla</h4>
+                  <div class="producto-detalles">
+                    <span class="gramaje">500ml</span>
+                    <span class="precio">28.000 Gs.</span>
+                  </div>
+                  <p class="descripcion">Clásico sabor en tamaño perfecto</p>
+                  <div class="producto-acciones">
+                    <button class="btn-carrito" onclick="agregarAlCarrito('Yogurt de Frutilla 500ml', 28000)">
+                      🛒 Agregar al Carrito
+                    </button>
+                    <a href="https://wa.me/595972113955?text=Hola!%20Quiero%20más%20info%20sobre%20el%20Yogurt%20de%20Frutilla%20500ml" 
+                       class="btn-whatsapp" target="_blank">
+                      💬 Consultar
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="producto-carrusel">
+                <div class="producto-imagen">
+                  <div class="placeholder-imagen">
+                    <span class="placeholder-texto">Foto Próximamente</span>
+                  </div>
+                </div>
+                <div class="producto-info">
+                  <h4>Yogurt de Frambuesa</h4>
+                  <div class="producto-detalles">
+                    <span class="gramaje">500ml</span>
+                    <span class="precio">28.000 Gs.</span>
+                  </div>
+                  <p class="descripcion">Antioxidantes en porción individual</p>
+                  <div class="producto-acciones">
+                    <button class="btn-carrito" onclick="agregarAlCarrito('Yogurt de Frambuesa 500ml', 28000)">
+                      🛒 Agregar al Carrito
+                    </button>
+                    <a href="https://wa.me/595972113955?text=Hola!%20Quiero%20más%20info%20sobre%20el%20Yogurt%20de%20Frambuesa%20500ml" 
+                       class="btn-whatsapp" target="_blank">
+                      💬 Consultar
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="producto-carrusel">
+                <div class="producto-imagen">
+                  <div class="placeholder-imagen">
+                    <span class="placeholder-texto">Foto Próximamente</span>
+                  </div>
+                </div>
+                <div class="producto-info">
+                  <h4>Yogurt de Arándanos</h4>
+                  <div class="producto-detalles">
+                    <span class="gramaje">500ml</span>
+                    <span class="precio">28.000 Gs.</span>
+                  </div>
+                  <p class="descripcion">Superalimento en tamaño ideal</p>
+                  <div class="producto-acciones">
+                    <button class="btn-carrito" onclick="agregarAlCarrito('Yogurt de Arándanos 500ml', 28000)">
+                      🛒 Agregar al Carrito
+                    </button>
+                    <a href="https://wa.me/595972113955?text=Hola!%20Quiero%20más%20info%20sobre%20el%20Yogurt%20de%20Arándanos%20500ml" 
+                       class="btn-whatsapp" target="_blank">
+                      💬 Consultar
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="carrusel-btn carrusel-next" onclick="moverCarrusel('carrusel-500ml', 1)">›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Productos Funcionales Especiales -->
+    <section class="productos-especiales">
+      <div class="container">
+        <h2 data-aos="fade-up">Productos Funcionales Especiales</h2>
+        <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+          Productos únicos elaborados con ingredientes premium y técnicas especiales
+        </p>
+        
+        <div class="productos-grid-especiales">
+          <div class="producto-especial" data-aos="fade-up" data-aos-delay="200">
+            <div class="producto-imagen">
+              <div class="placeholder-imagen">
+                <span class="placeholder-texto">Foto Próximamente</span>
+              </div>
+            </div>
+            <div class="producto-info">
+              <h3>Yogurt Griego Vegano</h3>
+              <div class="producto-detalles">
+                <span class="gramaje">350g</span>
+                <span class="precio">25.000 Gs.</span>
+              </div>
+              <p class="descripcion">Con mermelada de frutos rojos, sin azúcar añadida</p>
+              <div class="producto-acciones">
+                <button class="btn-carrito" onclick="agregarAlCarrito('Yogurt Griego Vegano', 25000)">
+                  🛒 Agregar al Carrito
+                </button>
+                <a href="https://wa.me/595972113955?text=Hola!%20Quiero%20más%20info%20sobre%20el%20Yogurt%20Griego%20Vegano" 
+                   class="btn-whatsapp" target="_blank">
+                  💬 Consultar
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="producto-especial" data-aos="fade-up" data-aos-delay="300">
+            <div class="producto-imagen">
+              <div class="placeholder-imagen">
+                <span class="placeholder-texto">Foto Próximamente</span>
+              </div>
+            </div>
+            <div class="producto-info">
+              <h3>Pan Vegano Sin Gluten</h3>
+              <div class="producto-detalles">
+                <span class="gramaje">800g</span>
+                <span class="precio">Consultar</span>
+              </div>
+              <p class="descripcion">Elaborado con ingredientes naturales y sin gluten</p>
+              <div class="producto-acciones">
+                <a href="https://wa.me/595972113955?text=Hola!%20Quiero%20más%20info%20sobre%20el%20Pan%20Vegano%20Sin%20Gluten" 
+                   class="btn-whatsapp" target="_blank">
+                  💬 Consultar Precio
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="producto-especial" data-aos="fade-up" data-aos-delay="400">
+            <div class="producto-imagen">
+              <div class="placeholder-imagen">
+                <span class="placeholder-texto">Foto Próximamente</span>
+              </div>
+            </div>
+            <div class="producto-info">
+              <h3>Leche de Coco</h3>
+              <div class="producto-detalles">
+                <span class="gramaje">1 Litro</span>
+                <span class="precio">50.000 Gs.</span>
+              </div>
+              <p class="descripcion">100% natural, sin conservantes artificiales</p>
+              <div class="producto-acciones">
+                <button class="btn-carrito" onclick="agregarAlCarrito('Leche de Coco 1L', 50000)">
+                  🛒 Agregar al Carrito
+                </button>
+                <a href="https://wa.me/595972113955?text=Hola!%20Quiero%20más%20info%20sobre%20la%20Leche%20de%20Coco" 
+                   class="btn-whatsapp" target="_blank">
+                  💬 Consultar
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="producto-especial" data-aos="fade-up" data-aos-delay="500">
+            <div class="producto-imagen">
+              <div class="placeholder-imagen">
+                <span class="placeholder-texto">Foto Próximamente</span>
+              </div>
+            </div>
+            <div class="producto-info">
+              <h3>Golden Milk</h3>
+              <div class="producto-detalles">
+                <span class="gramaje">1 Litro</span>
+                <span class="precio">60.000 Gs.</span>
+              </div>
+              <p class="descripcion">Bebida dorada con cúrcuma y especias antiinflamatorias</p>
+              <div class="producto-acciones">
+                <button class="btn-carrito" onclick="agregarAlCarrito('Golden Milk 1L', 60000)">
+                  🛒 Agregar al Carrito
+                </button>
+                <a href="https://wa.me/595972113955?text=Hola!%20Quiero%20más%20info%20sobre%20el%20Golden%20Milk" 
+                   class="btn-whatsapp" target="_blank">
+                  💬 Consultar
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="producto-especial" data-aos="fade-up" data-aos-delay="600">
+            <div class="producto-imagen">
+              <div class="placeholder-imagen">
+                <span class="placeholder-texto">Foto Próximamente</span>
+              </div>
+            </div>
+            <div class="producto-info">
+              <h3>Dulce de Leche de Coco</h3>
+              <div class="producto-detalles">
+                <span class="gramaje">350g</span>
+                <span class="precio">60.000 Gs.</span>
+              </div>
+              <p class="descripcion">Endulzante natural sin azúcar refinada</p>
+              <div class="producto-acciones">
+                <button class="btn-carrito" onclick="agregarAlCarrito('Dulce de Leche de Coco', 60000)">
+                  🛒 Agregar al Carrito
+                </button>
+                <a href="https://wa.me/595972113955?text=Hola!%20Quiero%20más%20info%20sobre%20el%20Dulce%20de%20Leche%20de%20Coco" 
+                   class="btn-whatsapp" target="_blank">
+                  💬 Consultar
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+ </main>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/595972113955" class="whatsapp-float" target="_blank">
+      <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.242.489 1.665.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.87 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+      </svg>
+    </a>
+
+  <script>
+    // Inicializar AOS
+    AOS.init({
+      duration: 800,
+      easing: 'ease-in-out',
+      once: true
+    });
+
+    // --- Lógica del Menú Hamburguesa ---
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainNav = document.getElementById('main-nav');
+    const navOverlay = document.getElementById('nav-overlay');
+    const body = document.body;
+
+    function closeMenu() {
+      mainNav.classList.remove('nav-open');
+      menuToggle.classList.remove('nav-open');
+      body.classList.remove('no-scroll');
+    }
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mainNav.classList.contains('nav-open');
+      if (isOpen) {
+        closeMenu();
+      } else {
+        mainNav.classList.add('nav-open');
+        menuToggle.classList.add('nav-open');
+        body.classList.add('no-scroll');
+      }
+    });
+
+    // Cerrar menú al hacer clic en un enlace
+    mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+
+    // Cerrar menú al hacer clic en el overlay
+    navOverlay.addEventListener('click', closeMenu);
+
+    // Variables del carrito
+    let carrito = [];
+    let carritoVisible = false;
+
+    // ===== FUNCIONES ELIMINADAS: Dark Mode =====
+
+    // ===== CARRITO EN HEADER =====
+    function toggleCarritoHeader() {
+      const dropdown = document.getElementById('carrito-dropdown');
+      carritoVisible = !carritoVisible;
+      
+      if (carritoVisible) {
+        dropdown.classList.add('visible');
+        actualizarCarritoHeader();
+      } else {
+        dropdown.classList.remove('visible');
+      }
+    }
+
+    function actualizarCarritoHeader() {
+      const contador = document.getElementById('carrito-contador-header');
+      const items = document.getElementById('carrito-dropdown-items');
+      const total = document.getElementById('carrito-dropdown-total');
+      
+      contador.textContent = carrito.length;
+      
+      // Limpiar items actuales
+      items.innerHTML = '';
+      
+      if (carrito.length === 0) {
+        items.innerHTML = '<p style="text-align: center; color: var(--text-light); padding: 20px;">El carrito está vacío</p>';
+      } else {
+        // Agregar items del carrito
+        carrito.forEach(item => {
+          const itemElement = document.createElement('div');
+          itemElement.className = 'carrito-dropdown-item';
+          itemElement.innerHTML = `
+            <span>${item.nombre}</span>
+            <span>${item.precio.toLocaleString()} Gs.</span>
+            <button onclick="eliminarDelCarritoHeader(${item.id})">🗑️</button>
+          `;
+          items.appendChild(itemElement);
+        });
+      }
+      
+      // Calcular total
+      const totalPrecio = carrito.reduce((sum, item) => sum + item.precio, 0);
+      total.textContent = `${totalPrecio.toLocaleString()} Gs.`;
+    }
+
+    function eliminarDelCarritoHeader(id) {
+      carrito = carrito.filter(item => item.id !== id);
+      actualizarCarritoHeader();
+    }
+
+    function finalizarCompraHeader() {
+      if (carrito.length === 0) {
+        alert('El carrito está vacío');
+        return;
+      }
+      
+      const total = carrito.reduce((sum, item) => sum + item.precio, 0);
+      const mensaje = `¡Hola! Quiero realizar el siguiente pedido desde la página web:\n\n${carrito.map(item => `- ${item.nombre}: ${item.precio.toLocaleString()} Gs.`).join('\n')}\n\n*Total: ${total.toLocaleString()} Gs.*`;
+      
+      const url = `https://wa.me/595972113955?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, '_blank');
+      
+      // Cerrar dropdown
+      toggleCarritoHeader();
+    }
+
+    // ===== FUNCIONES ELIMINADAS: Perfil de Usuario =====
+
+    // Función para mover el carrusel
+    function moverCarrusel(carruselId, direccion) {
+      const carrusel = document.getElementById(carruselId);
+      const scrollAmount = 300; // Ajusta según el ancho de tus productos
+      
+      if (direccion === 1) {
+        carrusel.scrollLeft += scrollAmount;
+      } else {
+        carrusel.scrollLeft -= scrollAmount;
+      }
+    }
+
+    // Función para agregar al carrito
+    function agregarAlCarrito(nombre, precio) {
+      const item = {
+        id: Date.now(),
+        nombre: nombre,
+        precio: precio,
+        cantidad: 1
+      };
+      
+      carrito.push(item);
+      actualizarCarritoHeader();
+      mostrarNotificacion(`${nombre} agregado al carrito`);
+    }
+
+    // Función para mostrar notificación
+    function mostrarNotificacion(mensaje) {
+      const notificacion = document.createElement('div');
+      notificacion.className = 'notificacion';
+      notificacion.textContent = mensaje;
+      document.body.appendChild(notificacion);
+      
+      setTimeout(() => {
+        notificacion.remove();
+      }, 3000);
+    }
+
+    // Header sticky con efecto de scroll
+    window.addEventListener('scroll', function() {
+      const header = document.querySelector('.header');
+      if (window.scrollY > 100) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Cerrar dropdown del carrito al hacer clic fuera
+    document.addEventListener('click', function(event) {
+      const carritoHeader = document.querySelector('.carrito-header');
+      const dropdown = document.getElementById('carrito-dropdown');
+      
+      if (!carritoHeader.contains(event.target) && carritoVisible) {
+        toggleCarritoHeader();
+      }
+    });
+
+    // Página lista para usar
+  </script>
+
+</body>
+</html> 

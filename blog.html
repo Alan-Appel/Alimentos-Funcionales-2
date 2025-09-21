@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blog - Alimentos Funcionales</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="blog.css" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</head>
+<body>
+
+  <div class="nav-overlay" id="nav-overlay"></div>
+
+  <header class="header">
+    <div class="header-container">
+      <div class="logo-container">
+        <a href="index.html">
+          <img src="logo - AlimentosFuncionales.png" alt="Yogurt Logo" class="logo" />
+        </a>
+      </div>
+
+      <nav class="nav" id="main-nav">
+        <a href="index.html#inicio">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="index.html#beneficios">Beneficios</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="index.html#nosotros">Nosotros</a>
+        <a href="index.html#contacto">Contacto</a>
+        <div class="cta-container-mobile">
+          <a href="https://wa.me/595972113955" class="cta-button" target="_blank">Pedir Ahora</a>
+        </div>
+      </nav>
+      
+      <div class="header-actions">
+        <!-- Carrito en Header -->
+        <div class="carrito-header">
+          <button class="btn-carrito-header" onclick="toggleCarritoHeader()" title="Ver carrito">
+            🛒
+            <span class="carrito-contador-header" id="carrito-contador-header">0</span>
+          </button>
+          
+          <!-- Dropdown del Carrito -->
+          <div class="carrito-dropdown" id="carrito-dropdown">
+            <div class="carrito-dropdown-header">
+              <h4>🛒 Carrito de Compras</h4>
+              <button class="btn-cerrar" onclick="toggleCarritoHeader()">×</button>
+            </div>
+            <div class="carrito-dropdown-items" id="carrito-dropdown-items">
+              <!-- Los items se agregarán dinámicamente -->
+            </div>
+            <div class="carrito-dropdown-total">
+              <span>Total: <strong id="carrito-dropdown-total">0 Gs.</strong></span>
+              <button class="btn-finalizar-dropdown" onclick="finalizarCompraHeader()">
+                Finalizar Compra
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Botón CTA Principal -->
+        <div class="cta-container cta-desktop">
+          <a href="https://wa.me/595972113955" class="cta-button" target="_blank">Pedir Ahora</a>
+        </div>
+
+        <!-- Hamburger Menu Toggle -->
+        <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">
+          <span class="hamburger"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="blog-main">
+    <section class="blog-hero">
+      <div class="container" data-aos="fade-up">
+        <h1>Nuestro Blog Nutricional</h1>
+        <p>Consejos, recetas y secretos para una vida más saludable con alimentos funcionales.</p>
+      </div>
+    </section>
+
+    <section class="blog-list-section">
+      <div class="container">
+        <div class="blog-grid">
+          <!-- Artículo 1 -->
+          <article class="blog-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="blog-imagen-placeholder"><div class="blog-placeholder-content"><p>Imagen del artículo</p></div></div>
+            <div class="blog-contenido">
+              <div class="blog-categoria">Nutrición</div>
+              <h3>¿Por qué elegir yogurt funcional?</h3>
+              <p>Descubrí cómo los probióticos naturales pueden transformar tu salud digestiva y fortalecer tu sistema inmunológico.</p>
+              <div class="blog-meta"><span class="blog-fecha">15 Mar 2024</span><span class="blog-tiempo">5 min lectura</span></div>
+              <a href="articulo.html" class="blog-leer-mas">Leer más</a>
+            </div>
+          </article>
+
+          <!-- Artículo 2 -->
+          <article class="blog-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="blog-imagen-placeholder"><div class="blog-placeholder-content"><p>Imagen de receta</p></div></div>
+            <div class="blog-contenido">
+              <div class="blog-categoria">Recetas</div>
+              <h3>Bowl de desayuno saludable</h3>
+              <p>Aprende a preparar un desayuno nutritivo y delicioso usando nuestro yogurt funcional de arándanos.</p>
+              <div class="blog-meta"><span class="blog-fecha">12 Mar 2024</span><span class="blog-tiempo">8 min lectura</span></div>
+              <a href="articulo.html" class="blog-leer-mas">Leer más</a>
+            </div>
+          </article>
+
+          <!-- Artículo 3 -->
+          <article class="blog-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="blog-imagen-placeholder"><div class="blog-placeholder-content"><p>Imagen de ingredientes</p></div></div>
+            <div class="blog-contenido">
+              <div class="blog-categoria">Ingredientes</div>
+              <h3>La magia de la espirulina</h3>
+              <p>Conoce todos los beneficios de este superalimento que incluimos en nuestro Green Yogurt.</p>
+              <div class="blog-meta"><span class="blog-fecha">10 Mar 2024</span><span class="blog-tiempo">6 min lectura</span></div>
+              <a href="articulo.html" class="blog-leer-mas">Leer más</a>
+            </div>
+          </article>
+
+          <!-- Artículo 4 -->
+          <article class="blog-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="blog-imagen-placeholder"><div class="blog-placeholder-content"><p>Imagen de mitos</p></div></div>
+            <div class="blog-contenido">
+              <div class="blog-categoria">Bienestar</div>
+              <h3>5 Mitos sobre los Probióticos</h3>
+              <p>Aclaramos las dudas más comunes sobre los probióticos y su verdadero impacto en la salud.</p>
+              <div class="blog-meta"><span class="blog-fecha">08 Mar 2024</span><span class="blog-tiempo">7 min lectura</span></div>
+              <a href="articulo.html" class="blog-leer-mas">Leer más</a>
+            </div>
+          </article>
+
+          <!-- Artículo 5 -->
+          <article class="blog-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="blog-imagen-placeholder"><div class="blog-placeholder-content"><p>Imagen de deporte</p></div></div>
+            <div class="blog-contenido">
+              <div class="blog-categoria">Deporte</div>
+              <h3>Yogurt y Rendimiento Deportivo</h3>
+              <p>Cómo nuestro yogurt funcional puede ayudarte a recuperarte más rápido y mejorar tu energía.</p>
+              <div class="blog-meta"><span class="blog-fecha">05 Mar 2024</span><span class="blog-tiempo">5 min lectura</span></div>
+              <a href="articulo.html" class="blog-leer-mas">Leer más</a>
+            </div>
+          </article>
+
+          <!-- Artículo 6 -->
+          <article class="blog-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="blog-imagen-placeholder"><div class="blog-placeholder-content"><p>Imagen de smoothie</p></div></div>
+            <div class="blog-contenido">
+              <div class="blog-categoria">Recetas</div>
+              <h3>Smoothie Energizante con Green Yogurt</h3>
+              <p>Una receta fácil y rápida para empezar tu día con la máxima energía y nutrientes.</p>
+              <div class="blog-meta"><span class="blog-fecha">02 Mar 2024</span><span class="blog-tiempo">4 min lectura</span></div>
+              <a href="articulo.html" class="blog-leer-mas">Leer más</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <img src="logo - AlimentosFuncionales.png" alt="Logo" class="logo-footer">
+          <p>Alimentos Funcionales para una vida más saludable.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Enlaces Rápidos</h4>
+          <a href="index.html#inicio">Inicio</a>
+          <a href="productos.html">Productos</a>
+          <a href="index.html#beneficios">Beneficios</a>
+          <a href="blog.html">Blog</a>
+          <a href="index.html#nosotros">Nosotros</a>
+        </div>
+        <div class="footer-social">
+          <h4>Síguenos</h4>
+          <div class="social-links">
+            <a href="#" class="social-link" title="Facebook"><svg class="social-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+            <a href="#" class="social-link" title="Instagram"><svg class="social-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.584-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.07-1.645-.07-4.85s.012-3.584.07-4.85c.149-3.225 1.664-4.771 4.919-4.919C8.356 2.175 8.741 2.163 12 2.163m0-2.163C8.741 0 8.356.012 7.053.072 2.695.272.273 2.69.073 7.052.013 8.355 0 8.741 0 12s.013 3.645.073 4.948c.2 4.358 2.618 6.78 6.98 6.98C8.355 23.988 8.741 24 12 24s3.645-.012 4.948-.072c4.358-.2 6.78-2.618 6.98-6.98.059-1.303.072-1.688.072-4.948s-.013-3.645-.072-4.948C21.728 2.69 19.306.272 14.948.072 13.645.012 13.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/></svg></a>
+            <a href="https://wa.me/595972113955" class="social-link" target="_blank" title="WhatsApp"><svg class="social-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.242.489 1.665.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2025 Alimentos Funcionales. Todos los derechos reservados.</p>
+        <p class="footer-credit">Desarrollado por <a href="https://vectorsoluciones.com/" target="_blank" rel="noopener noreferrer">Vector Soluciones</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Este script es una copia del que está en index.html para mantener la funcionalidad.
+    // Para un mejor mantenimiento, considera mover todo el JS a un archivo `script.js`
+    // y simplemente enlazarlo en todas las páginas: <script src="script.js">
+    AOS.init({ duration: 800, easing: 'ease-in-out', once: true });
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainNav = document.getElementById('main-nav');
+    const navOverlay = document.getElementById('nav-overlay');
+    const body = document.body;
+    function closeMenu() { mainNav.classList.remove('nav-open'); menuToggle.classList.remove('nav-open'); body.classList.remove('no-scroll'); }
+    menuToggle.addEventListener('click', () => { const isOpen = mainNav.classList.contains('nav-open'); if (isOpen) { closeMenu(); } else { mainNav.classList.add('nav-open'); menuToggle.classList.add('nav-open'); body.classList.add('no-scroll'); } });
+    mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    navOverlay.addEventListener('click', closeMenu);
+    let carrito = [];
+    let carritoVisible = false;
+    function toggleCarritoHeader() { const dropdown = document.getElementById('carrito-dropdown'); carritoVisible = !carritoVisible; if (carritoVisible) { dropdown.classList.add('visible'); actualizarCarritoHeader(); } else { dropdown.classList.remove('visible'); } }
+    function actualizarCarritoHeader() { const contador = document.getElementById('carrito-contador-header'); const items = document.getElementById('carrito-dropdown-items'); const total = document.getElementById('carrito-dropdown-total'); contador.textContent = carrito.length; items.innerHTML = ''; if (carrito.length === 0) { items.innerHTML = '<p style="text-align: center; color: var(--text-light); padding: 20px;">El carrito está vacío</p>'; } else { carrito.forEach(item => { const itemElement = document.createElement('div'); itemElement.className = 'carrito-dropdown-item'; itemElement.innerHTML = `<span>${item.nombre}</span><span>${item.precio.toLocaleString()} Gs.</span><button onclick="eliminarDelCarritoHeader(${item.id})">🗑️</button>`; items.appendChild(itemElement); }); } const totalPrecio = carrito.reduce((sum, item) => sum + item.precio, 0); total.textContent = `${totalPrecio.toLocaleString()} Gs.`; }
+    function eliminarDelCarritoHeader(id) { carrito = carrito.filter(item => item.id !== id); actualizarCarritoHeader(); }
+    function finalizarCompraHeader() { if (carrito.length === 0) { alert('El carrito está vacío'); return; } const total = carrito.reduce((sum, item) => sum + item.precio, 0); const mensaje = `¡Hola! Quiero realizar el siguiente pedido desde la página web:\n\n${carrito.map(item => `- ${item.nombre}: ${item.precio.toLocaleString()} Gs.`).join('\n')}\n\n*Total: ${total.toLocaleString()} Gs.*`; const url = `https://wa.me/595972113955?text=${encodeURIComponent(mensaje)}`; window.open(url, '_blank'); toggleCarritoHeader(); }
+    function agregarAlCarrito(nombre, precio) { const item = { id: Date.now(), nombre: nombre, precio: precio, cantidad: 1 }; carrito.push(item); actualizarCarritoHeader(); mostrarNotificacion(`${nombre} agregado al carrito`); }
+    function mostrarNotificacion(mensaje) { const notificacion = document.createElement('div'); notificacion.className = 'notificacion'; notificacion.textContent = mensaje; document.body.appendChild(notificacion); setTimeout(() => { notificacion.remove(); }, 3000); }
+    window.addEventListener('scroll', function() { const header = document.querySelector('.header'); if (window.scrollY > 100) { header.classList.add('scrolled'); } else { header.classList.remove('scrolled'); } });
+    document.addEventListener('click', function(event) { const carritoHeader = document.querySelector('.carrito-header'); if (!carritoHeader.contains(event.target) && carritoVisible) { toggleCarritoHeader(); } });
+  </script>
+
+</body>
+</html>

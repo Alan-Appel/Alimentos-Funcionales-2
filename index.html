@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Yogurt Alimentos Funcionales</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</head>
+<body>
+
+  <div class="nav-overlay" id="nav-overlay"></div>
+
+  <header class="header">
+    <div class="header-container">
+      <div class="logo-container">
+        <a href="index.html">
+          <img src="logo - AlimentosFuncionales.png" alt="Yogurt Logo" class="logo" />
+        </a>
+      </div>
+
+      <nav class="nav" id="main-nav">
+        <a href="index.html#inicio">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="index.html#beneficios">Beneficios</a>
+        <a href="blog.html">Blog</a>
+        <a href="index.html#nosotros">Nosotros</a>
+        <a href="index.html#contacto">Contacto</a>
+        <div class="cta-container-mobile">
+          <a href="https://wa.me/595972113955" class="cta-button" target="_blank">Pedir Ahora</a>
+        </div>
+      </nav>
+      
+      <div class="header-actions">
+        <!-- Carrito en Header -->
+        <div class="carrito-header">
+          <button class="btn-carrito-header" onclick="toggleCarritoHeader()" title="Ver carrito">
+            🛒
+            <span class="carrito-contador-header" id="carrito-contador-header">0</span>
+          </button>
+          
+          <!-- Dropdown del Carrito -->
+          <div class="carrito-dropdown" id="carrito-dropdown">
+            <div class="carrito-dropdown-header">
+              <h4>🛒 Carrito de Compras</h4>
+              <button class="btn-cerrar" onclick="toggleCarritoHeader()">×</button>
+            </div>
+            <div class="carrito-dropdown-items" id="carrito-dropdown-items">
+              <!-- Los items se agregarán dinámicamente -->
+            </div>
+            <div class="carrito-dropdown-total">
+              <span>Total: <strong id="carrito-dropdown-total">0 Gs.</strong></span>
+              <button class="btn-finalizar-dropdown" onclick="finalizarCompraHeader()">
+                Finalizar Compra
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Botón CTA Principal -->
+        <div class="cta-container cta-desktop">
+          <a href="https://wa.me/595972113955" class="cta-button" target="_blank">Pedir Ahora</a>
+        </div>
+
+        <!-- Hamburger Menu Toggle -->
+        <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">
+          <span class="hamburger"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+      <h1>Yogurt Funcional 100% Natural</h1>
+      <p class="hero-subtitle">Transformá tu salud con probióticos naturales, sin conservantes artificiales. Delicioso sabor que tu cuerpo va a agradecer.</p>
+    </div>
+  </main>
+
+
+  <section id="beneficios" class="beneficios-section">
+    <div class="container">
+      <h2 data-aos="fade-up">Beneficios para tu Salud</h2>
+      <div class="beneficios-grid">
+        <div class="beneficio" data-aos="fade-up" data-aos-delay="100">
+          <div class="beneficio-icono">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <h3>Salud Cardiovascular</h3>
+          <p>Reduce el colesterol y mejora la circulación sanguínea.</p>
+        </div>
+        
+        <div class="beneficio" data-aos="fade-up" data-aos-delay="200">
+          <div class="beneficio-icono">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+          </div>
+          <h3>Huesos Fuertes</h3>
+          <p>Alto contenido en calcio y vitamina D para tu sistema óseo.</p>
+        </div>
+        
+        <div class="beneficio" data-aos="fade-up" data-aos-delay="300">
+          <div class="beneficio-icono">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+          </div>
+          <h3>Flora Intestinal</h3>
+          <p>Probióticos naturales que mejoran tu digestión.</p>
+        </div>
+        
+        <div class="beneficio" data-aos="fade-up" data-aos-delay="400">
+          <div class="beneficio-icono">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
+            </svg>
+          </div>
+          <h3>Energía Natural</h3>
+          <p>Proteínas de alta calidad para mantenerte activo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de Testimonios -->
+  <section class="testimonios-section">
+    <div class="container">
+      <h2 data-aos="fade-up">Lo que dicen nuestros clientes</h2>
+      <p class="testimonios-subtitle" data-aos="fade-up" data-aos-delay="100">Más de 1000 clientes satisfechos confían en nuestros productos</p>
+      
+      <div class="testimonios-horizontal">
+        <div class="testimonio-horizontal" data-aos="fade-up" data-aos-delay="200">
+          <div class="testimonio-content">
+            <div class="estrellas">⭐⭐⭐⭐⭐</div>
+            <p>"El mejor yogurt que he probado. Desde que consumo el de arándanos, mi digestión mejoró muchísimo. ¡Altamente recomendado!"</p>
+            <div class="testimonio-autor">
+              <h4>María González</h4>
+              <span>Cliente desde 2022</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonio-horizontal" data-aos="fade-up" data-aos-delay="300">
+          <div class="testimonio-content">
+            <div class="estrellas">⭐⭐⭐⭐<span class="half-star">⭐</span></div>
+            <p>"Productos 100% naturales como prometen. Mi familia y yo los consumimos diariamente. La calidad es excepcional."</p>
+            <div class="testimonio-autor">
+              <h4>Carlos Rodríguez</h4>
+              <span>Cliente desde 2021</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonio-horizontal" data-aos="fade-up" data-aos-delay="400">
+          <div class="testimonio-content">
+            <div class="estrellas">⭐⭐⭐⭐⭐</div>
+            <p>"El Green Yogurt con espirulina es increíble. Me da energía natural y me siento más saludable. ¡Vale cada guaraní!"</p>
+            <div class="testimonio-autor">
+              <h4>Ana Martínez</h4>
+              <span>Cliente desde 2023</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog" class="blog-section">
+    <div class="container">
+      <h2 data-aos="fade-up">Blog Nutricional</h2>
+      <p class="blog-subtitle" data-aos="fade-up" data-aos-delay="100">Descubrí los secretos de una alimentación funcional con Macarena Lozada</p>
+      
+      <div class="blog-grid">
+        <article class="blog-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="blog-imagen-placeholder">
+            <div class="blog-placeholder-content">
+
+              <p>Imagen del artículo</p>
+            </div>
+          </div>
+          <div class="blog-contenido">
+            <div class="blog-categoria">Nutrición</div>
+            <h3>¿Por qué elegir yogurt funcional?</h3>
+            <p>Descubrí cómo los probióticos naturales pueden transformar tu salud digestiva y fortalecer tu sistema inmunológico.</p>
+            <div class="blog-meta">
+              <span class="blog-fecha">15 Mar 2024</span>
+              <span class="blog-tiempo">5 min lectura</span>
+            </div>
+            <a href="articulo.html" class="blog-leer-mas">Leer más</a>
+          </div>
+        </article>
+
+        <article class="blog-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="blog-imagen-placeholder">
+            <div class="blog-placeholder-content">
+              <p>Imagen de receta</p>
+            </div>
+          </div>
+          <div class="blog-contenido">
+            <div class="blog-categoria">Recetas</div>
+            <h3>Bowl de desayuno saludable</h3>
+            <p>Aprende a preparar un desayuno nutritivo y delicioso usando nuestro yogurt funcional de arándanos.</p>
+            <div class="blog-meta">
+              <span class="blog-fecha">12 Mar 2024</span>
+              <span class="blog-tiempo">8 min lectura</span>
+            </div>
+            <a href="articulo.html" class="blog-leer-mas">Leer más</a>
+          </div>
+        </article>
+
+        <article class="blog-card" data-aos="fade-up" data-aos-delay="400">
+          <div class="blog-imagen-placeholder">
+            <div class="blog-placeholder-content">
+            
+              <p>Imagen de ingredientes</p>
+            </div>
+          </div>
+          <div class="blog-contenido">
+            <div class="blog-categoria">Ingredientes</div>
+            <h3>La magia de la espirulina</h3>
+            <p>Conoce todos los beneficios de este superalimento que incluimos en nuestro Green Yogurt.</p>
+            <div class="blog-meta">
+              <span class="blog-fecha">10 Mar 2024</span>
+              <span class="blog-tiempo">6 min lectura</span>
+            </div>
+            <a href="articulo.html" class="blog-leer-mas">Leer más</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="blog-cta" data-aos="fade-up">
+        <a href="blog.html" class="btn-ver-todos">Ver todos los artículos</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="nosotros" class="nosotros-section">
+    <div class="container">
+      <div class="nosotros-content">
+        <div class="nosotros-texto" data-aos="fade-right">
+          <h2>Nuestra Historia</h2>
+          <p>Somos una empresa familiar comprometida con tu salud y bienestar. Desde 2020, nos dedicamos a crear productos lácteos funcionales que no solo saben deliciosos, sino que también nutren tu cuerpo.</p>
+          <p>Utilizamos ingredientes 100% naturales, sin conservantes artificiales, para ofrecerte el mejor yogurt funcional del mercado.</p>
+          <div class="estadisticas">
+            <div class="estadistica">
+              <span class="numero">1000+</span>
+              <span class="texto">Clientes Satisfechos</span>
+            </div>
+            <div class="estadistica">
+              <span class="numero">3</span>
+              <span class="texto">Años de Experiencia</span>
+            </div>
+            <div class="estadistica">
+              <span class="numero">100%</span>
+              <span class="texto">Natural</span>
+            </div>
+          </div>
+        </div>
+        <div class="nosotros-imagen" data-aos="fade-left">
+          <img src="preparacion_LE_upscale_balanced_x4.jpg" alt="Nuestro proceso de elaboración">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contacto-section">
+    <div class="container">
+      <h2 data-aos="fade-up">Contactanos</h2>
+      <p class="contacto-subtitle" data-aos="fade-up" data-aos-delay="100">¿Listo para mejorar tu salud? Contactanos ahora y recibí tu pedido</p>
+      
+      <div class="contacto-content">
+        <div class="contacto-info" data-aos="fade-right">
+          <h3>Información de Contacto</h3>
+          <div class="contacto-item">
+            <span class="icono">
+              <svg width="32" height="32" viewBox="0 0 448 512" fill="#25D366">
+                <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+              </svg>
+            </span>
+            <div>
+              <h4>WhatsApp</h4>
+              <p>+595 123 456 789</p>
+              <a href="https://wa.me/595123456789" class="contacto-link" target="_blank">Chatear ahora</a>
+            </div>
+          </div>
+          <div class="contacto-item">
+            <span class="icono">
+              <svg width="32" height="32" viewBox="0 0 384 512" fill="#EA4335">
+                <path d="M172.268 501.67C26.97 291.031 0 269.413 0 192 0 85.961 85.961 0 192 0s192 85.961 192 192c0 77.413-26.97 99.031-172.268 309.67-9.535 13.774-29.93 13.773-39.464 0zM192 272c44.183 0 80-35.817 80-80s-35.817-80-80-80-80 35.817-80 80 35.817 80 80 80z"/>
+              </svg>
+            </span>
+            <div>
+              <h4>Ubicación</h4>
+              <p>Asunción, Paraguay</p>
+              <a href="https://maps.google.com/?q=Asunción,Paraguay" class="contacto-link" target="_blank">Ver en Google Maps</a>
+              <span class="contacto-extra">Envío a domicilio disponible</span>
+            </div>
+          </div>
+          <div class="contacto-item">
+            <span class="icono">
+              <svg width="32" height="32" viewBox="0 0 512 512" fill="#4285F4">
+                <path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm0 448c-110.5 0-200-89.5-200-200S145.5 56 256 56s200 89.5 200 200-89.5 200-200 200zm61.8-104.4l-84.9-61.7v-159.4h30v148.1l73.6 53.6-18.7 25.8z"/>
+              </svg>
+            </span>
+            <div>
+              <h4>Horarios</h4>
+              <p>Lunes a Sábado: 8:00 - 18:00</p>
+              <span class="contacto-extra">Domingos: 9:00 - 14:00</span>
+            </div>
+          </div>
+          <div class="contacto-item">
+            <span class="icono">
+              <svg width="32" height="32" viewBox="0 0 640 512" fill="#f39c12">
+                <path d="M624 352h-16V243.9c0-12.7-5.1-24.9-14.1-33.9L494 110.1c-9-9-21.2-14.1-33.9-14.1H416V48c0-26.5-21.5-48-48-48H48C21.5 0 0 21.5 0 48v320c0 26.5 21.5 48 48 48h16c0 53 43 96 96 96s96-43 96-96h128c0 53 43 96 96 96s96-43 96-96h48c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16zM160 464c-26.5 0-48-21.5-48-48s21.5-48 48-48 48 21.5 48 48-21.5 48-48 48zm320 0c-26.5 0-48-21.5-48-48s21.5-48 48-48 48 21.5 48 48-21.5 48-48 48zm80-208H416V144h44.1l112 112z"/>
+              </svg>
+            </span>
+            <div>
+              <h4>Envío</h4>
+              <p>Entrega en 24-48 horas</p>
+              <span class="contacto-extra">Gratis en compras mayores a 100.000 Gs.</span>
+            </div>
+          </div>
+        </div>
+
+        
+        
+        <div class="contacto-formulario" data-aos="fade-left">
+          <h3>Envíanos un mensaje</h3>
+          <form class="formulario" id="contacto-form">
+            <div class="form-grupo">
+              <input type="text" id="form-nombre" placeholder="Tu nombre completo" required>
+            </div>
+            <div class="form-grupo">
+              <input type="tel" id="form-telefono" placeholder="Tu número de WhatsApp" required>
+            </div>
+            <div class="form-grupo">
+              <input type="email" id="form-email" placeholder="Tu email (opcional)">
+            </div>
+            <div class="form-grupo">
+              <select id="form-interes" required>
+                <option value="">¿Qué te interesa?</option>
+                <option value="productos">Conocer productos</option>
+                <option value="precios">Consultar precios</option>
+                <option value="envio">Información de envío</option>
+                <option value="pedido">Hacer un pedido</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+            <div class="form-grupo">
+              <textarea id="form-mensaje" placeholder="Cuéntanos qué necesitas..." rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn-enviar">Enviar Mensaje</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <img src="logo - AlimentosFuncionales.png" alt="Logo" class="logo-footer">
+          <p>Alimentos Funcionales para una vida más saludable.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Enlaces Rápidos</h4>
+          <a href="#inicio">Inicio</a>
+          <a href="productos.html">Productos</a>
+          <a href="#beneficios">Beneficios</a>
+          <a href="#blog">Blog</a>
+          <a href="#nosotros">Nosotros</a>
+        </div>
+        <div class="footer-social">
+          <h4>Síguenos</h4>
+          <div class="social-links">
+            <a href="#" class="social-link" title="Facebook">
+              <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </a>
+            <a href="#" class="social-link" title="Instagram">
+              <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.584-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.07-1.645-.07-4.85s.012-3.584.07-4.85c.149-3.225 1.664-4.771 4.919-4.919C8.356 2.175 8.741 2.163 12 2.163m0-2.163C8.741 0 8.356.012 7.053.072 2.695.272.273 2.69.073 7.052.013 8.355 0 8.741 0 12s.013 3.645.073 4.948c.2 4.358 2.618 6.78 6.98 6.98C8.355 23.988 8.741 24 12 24s3.645-.012 4.948-.072c4.358-.2 6.78-2.618 6.98-6.98.059-1.303.072-1.688.072-4.948s-.013-3.645-.072-4.948C21.728 2.69 19.306.272 14.948.072 13.645.012 13.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/>
+              </svg>
+            </a>
+            <a href="https://wa.me/595972113955" class="social-link" target="_blank" title="WhatsApp">
+              <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.242.489 1.665.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2025 Alimentos Funcionales. Todos los derechos reservados.</p>
+        <p class="footer-credit">Desarrollado por <a href="https://vectorsoluciones.com/" target="_blank" rel="noopener noreferrer">Vector Soluciones</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/595972113955" class="whatsapp-float" target="_blank">
+    <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.242.489 1.665.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+    </svg>
+  </a>
+
+  <script>
+    // Inicializar AOS
+    AOS.init({
+      duration: 800,
+      easing: 'ease-in-out',
+      once: true
+    });
+
+    // --- Lógica del Menú Hamburguesa ---
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainNav = document.getElementById('main-nav');
+    const navOverlay = document.getElementById('nav-overlay');
+    const body = document.body;
+
+    function closeMenu() {
+      mainNav.classList.remove('nav-open');
+      menuToggle.classList.remove('nav-open');
+      body.classList.remove('no-scroll');
+    }
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mainNav.classList.contains('nav-open');
+      if (isOpen) {
+        closeMenu();
+      } else {
+        mainNav.classList.add('nav-open');
+        menuToggle.classList.add('nav-open');
+        body.classList.add('no-scroll');
+      }
+    });
+
+    // Cerrar menú al hacer clic en un enlace
+    mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+
+    // Cerrar menú al hacer clic en el overlay
+    navOverlay.addEventListener('click', closeMenu);
+
+    // Variables del carrito
+    let carrito = [];
+    let carritoVisible = false;
+
+    // ===== FUNCIONES ELIMINADAS: Dark Mode y Perfil de Usuario =====
+
+    // ===== CARRITO EN HEADER =====
+    function toggleCarritoHeader() {
+      const dropdown = document.getElementById('carrito-dropdown');
+      carritoVisible = !carritoVisible;
+      
+      if (carritoVisible) {
+        dropdown.classList.add('visible');
+        actualizarCarritoHeader();
+      } else {
+        dropdown.classList.remove('visible');
+      }
+    }
+
+    function actualizarCarritoHeader() {
+      const contador = document.getElementById('carrito-contador-header');
+      const items = document.getElementById('carrito-dropdown-items');
+      const total = document.getElementById('carrito-dropdown-total');
+      
+      contador.textContent = carrito.length;
+      
+      // Limpiar items actuales
+      items.innerHTML = '';
+      
+      if (carrito.length === 0) {
+        items.innerHTML = '<p style="text-align: center; color: var(--text-light); padding: 20px;">El carrito está vacío</p>';
+      } else {
+        // Agregar items del carrito
+        carrito.forEach(item => {
+          const itemElement = document.createElement('div');
+          itemElement.className = 'carrito-dropdown-item';
+          itemElement.innerHTML = `
+            <span>${item.nombre}</span>
+            <span>${item.precio.toLocaleString()} Gs.</span>
+            <button onclick="eliminarDelCarritoHeader(${item.id})">🗑️</button>
+          `;
+          items.appendChild(itemElement);
+        });
+      }
+      
+      // Calcular total
+      const totalPrecio = carrito.reduce((sum, item) => sum + item.precio, 0);
+      total.textContent = `${totalPrecio.toLocaleString()} Gs.`;
+    }
+
+    function eliminarDelCarritoHeader(id) {
+      carrito = carrito.filter(item => item.id !== id);
+      actualizarCarritoHeader();
+      actualizarCarritoHeader();
+    }
+
+    function finalizarCompraHeader() {
+      if (carrito.length === 0) {
+        alert('El carrito está vacío');
+        return;
+      }
+      
+      const total = carrito.reduce((sum, item) => sum + item.precio, 0);
+      const mensaje = `¡Hola! Quiero realizar el siguiente pedido desde la página web:\n\n${carrito.map(item => `- ${item.nombre}: ${item.precio.toLocaleString()} Gs.`).join('\n')}\n\n*Total: ${total.toLocaleString()} Gs.*`;
+      
+      const url = `https://wa.me/595972113955?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, '_blank');
+      
+      // Cerrar dropdown
+      toggleCarritoHeader();
+    }
+
+    // ===== FUNCIONES ELIMINADAS: Perfil de Usuario =====
+
+    // ===== FUNCIONES DEL CARRITO (para compatibilidad) =====
+    function agregarAlCarrito(nombre, precio) {
+      const item = {
+        id: Date.now(),
+        nombre: nombre,
+        precio: precio,
+        cantidad: 1
+      };
+      
+      carrito.push(item);
+      actualizarCarritoHeader();
+      mostrarNotificacion(`${nombre} agregado al carrito`);
+    }
+
+    function mostrarNotificacion(mensaje) {
+      const notificacion = document.createElement('div');
+      notificacion.className = 'notificacion';
+      notificacion.textContent = mensaje;
+      document.body.appendChild(notificacion);
+      
+      setTimeout(() => {
+        notificacion.remove();
+      }, 3000);
+    }
+
+    // Smooth scrolling para enlaces internos
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Header sticky con efecto de scroll
+    window.addEventListener('scroll', function() {
+      const header = document.querySelector('.header');
+      if (window.scrollY > 100) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Cerrar dropdown del carrito al hacer clic fuera
+    document.addEventListener('click', function(event) {
+      const carritoHeader = document.querySelector('.carrito-header');
+      const dropdown = document.getElementById('carrito-dropdown');
+      
+      if (!carritoHeader.contains(event.target) && carritoVisible) {
+        toggleCarritoHeader();
+      }
+    });
+
+    // Manejar envío del formulario de contacto
+    document.getElementById('contacto-form').addEventListener('submit', function(event) {
+      event.preventDefault(); // Prevenir el envío tradicional
+
+      const numeroWhatsapp = '595972113955';
+
+      // Obtener valores del formulario
+      const nombre = document.getElementById('form-nombre').value;
+      const telefono = document.getElementById('form-telefono').value;
+      const interes = document.getElementById('form-interes').value;
+      const mensajeUsuario = document.getElementById('form-mensaje').value;
+
+      // Construir el mensaje para WhatsApp
+      let mensajeWhatsapp = `¡Hola! Vengo desde la página web.\n\n`;
+      mensajeWhatsapp += `*Nombre:* ${nombre}\n`;
+      mensajeWhatsapp += `*Teléfono:* ${telefono}\n`;
+      mensajeWhatsapp += `*Tengo interés en:* ${interes}\n`;
+      mensajeWhatsapp += `*Mensaje:* ${mensajeUsuario}\n`;
+
+      // Crear la URL de WhatsApp
+      const url = `https://wa.me/${numeroWhatsapp}?text=${encodeURIComponent(mensajeWhatsapp)}`;
+
+      // Abrir en una nueva pestaña y limpiar formulario
+      window.open(url, '_blank');
+      mostrarNotificacion('Redirigiendo a WhatsApp...');
+      this.reset();
+    });
+
+    // Página lista para usar
+  </script>
+
+</body>
+</html>

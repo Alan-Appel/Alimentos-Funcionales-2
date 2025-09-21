@@ -1,0 +1,110 @@
+/* ===== ESTILOS ESPECÍFICOS PARA PÁGINAS DE BLOG ===== */
+
+/* ===== PÁGINA DE LISTADO DE BLOG (`blog.html`) ===== */
+.blog-main {
+  padding-top: 100px; /* Espacio para el header fijo */
+}
+
+.blog-hero {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.blog-hero h1 {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.blog-hero p {
+  font-size: 1.3rem;
+  opacity: 0.9;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.blog-list-section {
+  padding: 80px 0;
+  background: var(--bg-light);
+}
+
+/* Reutilizamos .blog-grid de styles.css, pero podemos ajustar si es necesario */
+.blog-list-section .blog-grid {
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 40px;
+}
+
+/* ===== PÁGINA DE ARTÍCULO INDIVIDUAL (`articulo.html`) ===== */
+.articulo-main {
+  padding: 140px 0 80px;
+  background: var(--bg-white);
+}
+
+.articulo-contenido {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.articulo-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.articulo-header .blog-categoria {
+  margin-bottom: 20px;
+}
+
+.articulo-header h1 {
+  font-size: 3rem;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+}
+
+.articulo-subtitulo {
+  font-size: 1.3rem;
+  color: var(--text-light);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.articulo-imagen-principal {
+  width: 100%;
+  height: 400px;
+  margin-bottom: 40px;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+
+.articulo-cuerpo {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--text-dark);
+}
+
+.articulo-cuerpo h2 {
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-top: 40px;
+  margin-bottom: 20px;
+}
+
+.articulo-cuerpo p,
+.articulo-cuerpo ul {
+  margin-bottom: 20px;
+}
+
+.articulo-cuerpo ul {
+  list-style-position: inside;
+  padding-left: 10px;
+}
+
+.articulo-cuerpo li {
+  margin-bottom: 10px;
+}
+
+.articulo-volver {
+  text-align: center;
+  margin-top: 60px;
+}
